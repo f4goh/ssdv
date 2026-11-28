@@ -1,5 +1,19 @@
 # `ttgo_web` — Interface Web autonome pour émission et réception SSDV LoRa
 
+Le sigle **SSDV** désigne principalement deux réalités très différentes : un **format de transmission d'images numériques par radio** (*Slow Scan Digital Video*) et une **organisation médicale suisse** (*Société Suisse de Dermatologie et Vénérologie*).
+
+---
+
+### Slow Scan Digital Video (radioamateur et spatial)
+
+#### Ce que c'est
+C'est un format numérique de transmission d'images fixes par paquets, utilisé notamment par les radioamateurs, les ballons stratosphériques et de petits satellites (CubeSats). Il constitue une évolution numérique de la SSTV (*Slow Scan TeleVision*) analogique.
+
+#### Comment ça fonctionne
+* **Découpage en paquets :** Une image compressée (au format JPEG) est découpée en petits paquets de données numériques avant d'être envoyée par radio.
+* **Tolérance aux pertes de paquets :** Contrairement à un fichier JPEG classique qui devient illisible au moindre octet manquant, le SSDV affiche des blocs vides à la place des paquets perdus tout en conservant une netteté parfaite sur les parties reçues, là où la SSTV analogique affiche du bruit ou des traînées sur l'image.
+---
+
 `ttgo_web` transforme un module **TTGO LoRa32 (SX1278 433 MHz + OLED SSD1306)** en point d'accès (ou client Wi-Fi) hébergeant une application Web **100 % hors-ligne** dans sa mémoire SPIFFS.
 
 Essais sur un ttgo marqué `T3_V1.6.1`
