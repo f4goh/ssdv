@@ -77,10 +77,6 @@ pio run -t uploadfs
 3. Ouvrez un navigateur sur **`http://192.168.4.1`**.
 4. Dans l'onglet **Config**, personnalisez votre **Callsign**, **Locator** et les paramètres **LoRa** (par défaut : `434.650 MHz`, `BW 125 kHz`, `SF8`, `CR 4/5`).
 
-Où se trouve le délai entre chaque paquet émis ?
-Raspberry Pi (rpi_send) : lora_send.cpp — std::this_thread::sleep_for(std::chrono::milliseconds(20)); (20 ms actuellement, modifiable si vous souhaitez augmenter à 80 ms comme ttgo_web).
-TTGO série (ttgo_send) : main.cpp — delay(20); (20 ms).
-TTGO Web (ttgo_web) : main.cpp — #define TX_PACKET_INTERVAL_MS 80 (80 ms, non-bloquant).
 
 ## 4. Tests en réception
 

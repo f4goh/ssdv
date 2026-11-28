@@ -162,4 +162,10 @@ Usage: ./ssdv_encode <input.jpg> <output.bin> [callsign] [image_id] [quality]
 Usage: ./lora_send <fichier_ssdv.bin> [sf=8]
 ```
 
+### Où se trouve le délai entre chaque paquet émis ?
+
+Raspberry Pi (rpi_send) : `lora_send.cpp — std::this_thread::sleep_for(std::chrono::milliseconds(20));` (20 ms actuellement, 80 ms comme ttgo_web).
+TTGO série (ttgo_send) : `main.cpp — delay(20); (20 ms).`
+TTGO Web (ttgo_web) : `main.cpp — #define TX_PACKET_INTERVAL_MS 80` (80 ms, non-bloquant).
+
 
