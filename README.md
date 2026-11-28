@@ -2,6 +2,8 @@
 
 `ttgo_web` transforme un module **TTGO LoRa32 (SX1278 433 MHz + OLED SSD1306)** en point d'accès (ou client Wi-Fi) hébergeant une application Web **100 % hors-ligne** dans sa mémoire SPIFFS.
 
+Essais sur un ttgo marqué `T3_V1.6.1`
+
 ---
 ## Installation automatique du [firmware](https://f4goh.github.io/ssdv/index.html) ttgo WEB (pas de compilation)
 
