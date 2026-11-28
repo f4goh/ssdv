@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>TTGO LoRa SSDV</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <h1>TTGO LoRa SSDV</h1>
+    <div id="hdr-info" class="sub">Chargement...</div>
+  </header>
+
+  <nav class="tabs">
+    <button class="tab active" data-tab="tx">Émission</button>
+    <button class="tab" data-tab="rx">Réception</button>
+    <button class="tab" data-tab="cfg">Config</button>
+  </nav>
+
+  <main>
+    <!-- ONGLET EMISSION -->
+    <section id="tab-tx" class="panel active">
+      <div class="card">
+        <h2>1. Prendre ou choisir une photo</h2>
+        <div class="btn-row">
+          <label class="btn primary">
+            📷 Prendre photo
+            <input type="file" id="cam-input" accept="image/*" capture="environment" hidden>
+          </label>
+          <label class="btn secondary">
+            🖼 Galerie
+            <input type="file" id="gal-input" accept="image/*" hidden>
+          </label>
+        </div>
+
+        <div class="grid2">
+          <div>
+            <label for="tx-size">Résolution SSDV</label>
+            <select id="tx-size">
+              <option value="QVGA">QVGA (320×240)</option>
+              <option value="VGA">VGA (640×480)</option>
+              <option value="SVGA">SVGA (800×592)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tx-jpeg-q">Qualité JPEG (<span id="tx-q-val">75</span>%)</label>
+            <input type="range" id="tx-jpeg-q" min="35" max="92" value="75">
+          </div>
+        </div>
+
+        <label class="chk">
+          <input type="checkbox" id="tx-overlay" checked>
+          Incruster Callsign + Locator sur l'image
+        </label>
+      </div>
+
+      <div class="card">
+        <h2>2. Aperçu avant envoi</h2>
+        <canvas id="preview-canvas"></canvas>
+        <div id="tx-meta" class="meta">Aucune image sélectionnée.</div>
+        <button id="btn-send" class="btn accent full" disabled>🚀 Encoder &amp; Envoyer par LoRa</button>
+        <div id="tx-progress-wrap" class="progress-wrap hidden">
+          <div id="tx-progress-bar" class="progress-bar"></div>
+        </div>
+        <div id="tx-status" class="status-msg"></div>
+      </div>
+    </section>
+
+    <!-- ONGLET RECEPTION -->
+    <section id="tab-rx" class="panel">
+      <div class="card">
+        <div class="rx-head">
+          <h2>Image reçue (temps réel)</h2>
+          <span id="rx-badge" class="badge">En écoute</span>
+        </div>
+
+        <div class="rx-img-box">
+          <img id="rx-img" alt="En attente d'image SSDV..." src="">
+          <div id="rx-placeholder" class="placeholder">En attente de paquets LoRa SSDV...</div>
+        </div>
+
+        <div class="telemetry">
+          <div><span>Indicatif</span><strong id="rx-call">—</strong></div>
+          <div><span>Image ID</span><strong id="rx-imgid">—</strong></div>
+          <div><span>Taille</span><strong id="rx-dim">—</strong></div>
+          <div><span>Paquets</span><strong id="rx-pkts">0</strong></div>
+          <div><span>RSSI</span><strong id="rx-rssi">—</strong></div>
+          <div><span>SNR</span><strong id="rx-snr">—</strong></div>
+        </div>
+
+        <div id="rx-missing" class="meta">Blocs manquants : aucun</div>
+
+        <div class="btn-row">
+          <a id="btn-save-rx" class="btn primary disabled" href="/api/rx/image.jpg" download="ssdv_rx.jpg">💾 Sauvegarder JPEG</a>
+          <button id="btn-reset-rx" class="btn secondary">🔄 Réinitialiser écoute</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ONGLET CONFIGURATION -->
+    <section id="tab-cfg" class="panel">
+      <form id="cfg-form" class="card">
+        <h2>Wi-Fi</h2>
+        <label for="cfg-wifiMode">Mode Wi-Fi</label>
+        <select id="cfg-wifiMode" name="wifiMode">
+          <option value="0">Point d'Accès (AP - autonome)</option>
+          <option value="1">Client (STA - Box / Partage)</option>
+        </select>
+
+        <div class="grid2">
+          <div>
+            <label for="cfg-apSsid">SSID AP</label>
+            <input type="text" id="cfg-apSsid" name="apSsid" maxlength="32">
+          </div>
+          <div>
+            <label for="cfg-apPass">Mot de passe AP (≥8 car.)</label>
+            <input type="text" id="cfg-apPass" name="apPass" maxlength="64">
+          </div>
+          <div>
+            <label for="cfg-staSsid">SSID Box (STA)</label>
+            <input type="text" id="cfg-staSsid" name="staSsid" maxlength="32">
+          </div>
+          <div>
+            <label for="cfg-staPass">Mot de passe Box</label>
+            <input type="password" id="cfg-staPass" name="staPass" maxlength="64">
+          </div>
+        </div>
+
+        <h2>Radio LoRa (SX1278)</h2>
+        <div class="grid2">
+          <div>
+            <label for="cfg-freqMhz">Fréquence (MHz)</label>
+            <input type="number" step="0.001" id="cfg-freqMhz" name="freqMhz">
+          </div>
+          <div>
+            <label for="cfg-bwKhz">Bande passante (kHz)</label>
+            <select id="cfg-bwKhz" name="bwKhz">
+              <option value="62.5">62.5 kHz</option>
+              <option value="125" selected>125 kHz</option>
+              <option value="250">250 kHz</option>
+              <option value="500">500 kHz</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-sf">Spreading Factor (SF)</label>
+            <select id="cfg-sf" name="sf">
+              <option value="7">SF7</option>
+              <option value="8">SF8 (Standard)</option>
+              <option value="9">SF9 (Standard)</option>
+              <option value="10">SF10</option>
+              <option value="11">SF11</option>
+              <option value="12">SF12</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-cr">Coding Rate (CR)</label>
+            <select id="cfg-cr" name="cr">
+              <option value="5">4/5</option>
+              <option value="6">4/6</option>
+              <option value="7">4/7</option>
+              <option value="8">4/8</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-powerDbm">Puissance (dBm)</label>
+            <input type="number" min="2" max="17" id="cfg-powerDbm" name="powerDbm">
+          </div>
+        </div>
+
+        <h2>Station &amp; Image</h2>
+        <div class="grid2">
+          <div>
+            <label for="cfg-callsign">Callsign (max 6 car.)</label>
+            <input type="text" id="cfg-callsign" name="callsign" maxlength="6">
+          </div>
+          <div>
+            <label for="cfg-locator">Locator (Maidenhead)</label>
+            <input type="text" id="cfg-locator" name="locator" maxlength="10">
+          </div>
+          <div>
+            <label for="cfg-imgSize">Taille par défaut</label>
+            <select id="cfg-imgSize" name="imgSize">
+              <option value="QVGA">QVGA (320×240)</option>
+              <option value="VGA">VGA (640×480)</option>
+              <option value="SVGA">SVGA (800×592)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cfg-ssdvQuality">Qualité SSDV (0–7)</label>
+            <input type="number" min="0" max="7" id="cfg-ssdvQuality" name="ssdvQuality">
+          </div>
+        </div>
+
+        <h2>Transfert HTTP POST (Réception)</h2>
+        <div class="btn-row" style="margin-bottom:8px;">
+          <label class="chk" style="margin-top:0;">
+            <input type="radio" name="httpPostEnabled" id="cfg-httpPost-0" value="0" checked>
+            Désactivé
+          </label>
+          <label class="chk" style="margin-top:0;">
+            <input type="radio" name="httpPostEnabled" id="cfg-httpPost-1" value="1">
+            Activé (envoi auto image complète)
+          </label>
+        </div>
+        <label for="cfg-httpPostUrl">URL ou IP:Port du serveur</label>
+        <input type="text" id="cfg-httpPostUrl" name="httpPostUrl" maxlength="95" placeholder="http://192.168.1.50:8080/upload">
+
+        <button type="submit" class="btn primary full" style="margin-top:12px;">💾 Enregistrer la configuration</button>
+        <div id="cfg-status" class="status-msg"></div>
+      </form>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

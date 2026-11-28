@@ -1,0 +1,17 @@
+{
+  "name": "LORA-WEB",
+  "version": "2026.11.0-dev",
+  "home_assistant_domain": "LORA-WEB",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",      
+      "parts": [
+        { "path": "../firmwares/loraweb/bootloader.bin", "offset": 4096 },
+        { "path": "../firmwares/loraweb/partitions.bin", "offset": 32768 },
+        { "path": "../firmwares/loraweb/firmware.bin", "offset": 65536 },
+		{ "path": "../firmwares/loraweb/spiffs.bin", "offset": 2686976 }
+      ]
+    }
+  ]
+}
