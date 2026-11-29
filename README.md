@@ -1,7 +1,5 @@
 # `ttgo_web` — Interface Web autonome pour émission et réception SSDV LoRa
 
-Le sigle **SSDV** désigne principalement deux réalités très différentes : un **format de transmission d'images numériques par radio** (*Slow Scan Digital Video*) et une **organisation médicale suisse** (*Société Suisse de Dermatologie et Vénérologie*).
-
 ---
 
 ### Slow Scan Digital Video (radioamateur et spatial)
